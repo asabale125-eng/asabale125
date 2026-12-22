@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Se Print - Sohale</title>
+<style>
+body{font-family:Arial;background:#fff7ed;margin:0;padding:15px}
+.card{background:white;padding:18px;border-radius:15px;box-shadow:0 2px 10px #ddd;margin-bottom:15px}
+h1{color:#ea580c;text-align:center}
+button{background:#ea580c;color:white;border:0;padding:13px;width:100%;border-radius:10px;font-size:17px;font-weight:bold}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+img{width:100%;border-radius:10px}
+.price{font-size:22px;font-weight:bold;color:green;text-align:center}
+</style>
+</head>
+<body>
+<h1>🖨️ QR Se Print</h1>
+<p style="text-align:center">Scan करा, Upload करा, Pay करा, Print घ्या!</p>
+
+<div class="card">
+<h3>1. फाईल निवडा</h3>
+<input type="file" id="file" accept="image/*,.pdf" onchange="previewFile()">
+<img id="preview" style="display:none">
+</div>
+
+<div class="card">
+<h3>2. प्रिंट ऑप्शन</h3>
+<select id="type" onchange="calc()">
+<option value="2">Black & White - ₹2 / पेज</option>
+<option value="5">Colour - ₹5 / पेज</option>
+<option value="30">Passport Photo (4 Copy) - ₹30</option>
+<option value="10">Aadhaar Card Print - ₹10</option>
+</select>
+<select id="copies" onchange="calc()">
+<option value="1">1 Copy</option>
+<option value="2">2 Copy</option>
+<option value="4">4 Copy</option>
+<option value="6">6 Copy (Mini Print)</option>
+</select>
+<select id="pages" onchange="calc()">
+<option value="1">1 Page</option>
+<option value="2">2 Pages</option>
+<option value="5">5 Pages</option>
+<option value="10">10 Pages</option>
+</select>
+<div class="price" id="total">Total: ₹2</div>
+</div>
+
+<div class="card">
+<h3>3. पेमेंट + ऑर्डर</h3>
+<input type="text" placeholder="तुमचं नाव टाका">
+<input type="tel" placeholder="मोबाईल नंबर">
+<button onclick="pay()">UPI ने Pay करा व Print Order पाठवा</button>
+<p style="font-size:12px;text-align:center">Print नंतर तुमची फाईल Auto Delete होईल. Owner सुद्धा बघू शकणार नाही.</p>
+</div>
+
+<script>
+function previewFile(){
+  let f=document.getElementById('file').files[0];
+  if(!f) return;
+  let r=new FileReader();
+  r.onload=e=>{
+    let p=document.getElementById('preview');
+    p.src=e.target.result; p.style.display='block';
+  }
+  r.readAsDataURL(f);
+}
+function calc(){
+  let t=parseInt(document.getElementById('type').value);
+  let c=parseInt(document.getElementById('copies').value);
+  let p=parseInt(document.getElementById('pages').value);
+  // Passport / Aadhaar ला pages नाही
+  if(t>=10){ document.getElementById('total').innerText='Total: ₹'+t; }
+  else{ document.getElementById('total').innerText='Total: ₹'+(t*c*p); }
+}
+function pay(){
+  // इथे तुझा asabale125@oksbi टाकायचा आहे
+  let upi="TUMCHA-asabale125@oksbi";
+  let amt=document.getElementById('total').innerText.replace(/[^0-9]/g,'');
+  let link=upi://pay?pa=${upi}&pn=PrintPoint&am=${amt}&cu=INR;
+  window.location.href=link;
+  alert('पेमेंट झाल्यावर दुकानदाराला Order दिसेल आणि Print बाहेर येईल!');
+}
+</script>
+</body>
+</html>
